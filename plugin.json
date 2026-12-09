@@ -1,0 +1,18 @@
+{
+  "name": "reply-card",
+  "displayName": "Reply Card",
+  "version": "1.0.0",
+  "description": "Token-light inline reply cards with key-value summaries, numbered steps, callouts, metrics, and one-click follow-up buttons that follow Antigravity themes live.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "LiuYangArt",
+    "url": "https://github.com/LiuYangArt"
+  },
+  "homepage": "https://github.com/LiuYangArt/agy-reply-card",
+  "repository": "https://github.com/LiuYangArt/agy-reply-card",
+  "suggestedPrompts": [
+    "用 Reply Card 展示一张带步骤指引和候选后续按钮的示例卡片",
+    "把本次改动整理成验收卡片，并给出下一步可选操作按钮",
+    "用卡片对比这两个技术方案的优缺点，底部附选择按钮"
+  ]
+}

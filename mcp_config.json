@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "card": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/dist/server.mjs"
+      ]
+    }
+  }
+}
