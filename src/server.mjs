@@ -142,38 +142,30 @@ function normalizeCard(raw) {
 const SHOW_REPLY_CARD_TOOL = {
   name: 'show_reply_card',
   title: 'Reply Card',
-  description:
-    'Render a compact inline reply card with structured summary, steps, callout, and clickable follow-up buttons. Use only when structured layout or next-step buttons genuinely improve clarity.',
+  description: 'Inline reply card (metrics, kv, steps, callout, follow-up buttons).',
   inputSchema: {
     type: 'object',
     properties: {
-      title: { type: 'string', description: 'Card title' },
-      subtitle: { type: 'string', description: 'Short subtitle under title' },
+      title: { type: 'string' },
+      subtitle: { type: 'string' },
       badge: {
         type: 'object',
-        properties: {
-          text: { type: 'string' },
-          tone: { type: 'string', enum: ['neutral', 'info', 'success', 'warning', 'danger'] },
-        },
-        required: ['text'],
+        properties: { text: { type: 'string' }, tone: { type: 'string' } },
       },
       metrics: {
         type: 'array',
-        maxItems: 4,
         items: {
           type: 'object',
           properties: {
             label: { type: 'string' },
             value: { type: 'string' },
             note: { type: 'string' },
-            tone: { type: 'string', enum: ['neutral', 'info', 'success', 'warning', 'danger'] },
+            tone: { type: 'string' },
           },
-          required: ['label', 'value'],
         },
       },
       kv: {
         type: 'array',
-        description: 'Key-value summary rows',
         items: {
           type: 'object',
           properties: {
@@ -181,12 +173,10 @@ const SHOW_REPLY_CARD_TOOL = {
             v: { type: 'string' },
             mono: { type: 'boolean' },
           },
-          required: ['k', 'v'],
         },
       },
       steps: {
         type: 'array',
-        description: 'Numbered steps',
         items: {
           type: 'object',
           properties: {
@@ -194,7 +184,6 @@ const SHOW_REPLY_CARD_TOOL = {
             detail: { type: 'string' },
             done: { type: 'boolean' },
           },
-          required: ['title'],
         },
       },
       callout: {
@@ -202,32 +191,28 @@ const SHOW_REPLY_CARD_TOOL = {
         properties: {
           title: { type: 'string' },
           text: { type: 'string' },
-          tone: { type: 'string', enum: ['info', 'success', 'warning', 'danger'] },
+          tone: { type: 'string' },
         },
-        required: ['text'],
       },
       actions: {
         type: 'array',
-        description: 'Clickable follow-up buttons at bottom of card',
         items: {
           type: 'object',
           properties: {
             label: { type: 'string' },
-            message: { type: 'string', description: 'Message to send; defaults to label' },
+            message: { type: 'string' },
             primary: { type: 'boolean' },
-            mode: { type: 'string', enum: ['send', 'queue'] },
-            openFile: { type: 'string', description: 'Workspace file path or file:// URI to open in side pane' },
-            url: { type: 'string', description: 'External http(s) URL to open' },
+            mode: { type: 'string' },
+            openFile: { type: 'string' },
+            url: { type: 'string' },
           },
-          required: ['label'],
         },
       },
-      footer: { type: 'string', description: 'Optional compact footer note' },
+      footer: { type: 'string' },
     },
   },
   _meta: {
     ui: { resourceUri: APP_RESOURCE_URI },
-    'ui/resourceUri': APP_RESOURCE_URI,
   },
 };
 

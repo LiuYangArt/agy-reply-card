@@ -6,7 +6,7 @@
 
 ## 核心特性
 
-- **单工具按需触发，极致省 Token**：仅暴露 1 个 MCP App 工具 `show_reply_card`，常驻规则 + Schema 合计约 **~723 tokens**；日常简单问答保持纯文字（0 额外轮次），只在多步骤指引、结构化汇总、方案对比或需要候选后续按钮时才出卡。
+- **单工具 Eager 急加载，极致省 Token**：仅暴露 1 个 MCP App 工具 `show_reply_card`，已在 `mcp_config.json` 默认启用 `"eager": true` 且将 Tool Schema 压缩至 `<= 1280 B`（避免宿主驱逐回 Lazy），常驻规则 + Schema 合计仅约 **~550 tokens**；日常 1~3 句简单问答保持纯文字（0 额外轮次），遇到多步骤指引、结构化汇总、方案对比或 ≥2 个候选后续按钮时自动直调出卡。
 - **6 类高频积木自由组合**：
   - 标题与状态徽章（`title` / `subtitle` / `badge`）
   - 等宽指标栏（`metrics`，最多 4 项）

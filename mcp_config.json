@@ -4,7 +4,12 @@
       "command": "node",
       "args": [
         "${PLUGIN_ROOT}/dist/server.mjs"
-      ]
+      ],
+      "tools": {
+        "show_reply_card": {
+          "eager": true
+        }
+      }
     }
   }
 }

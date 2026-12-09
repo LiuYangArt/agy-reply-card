@@ -1,7 +1,8 @@
 # Reply Card Usage
 
-- Keep routine Q&A, short explanations, and simple edit confirmations as plain text (zero tool overhead).
-- Call `show_reply_card` only when the reply benefits from structured layout or clickable next-step buttons: multi-step guides/checklists, structured key-value/metric summaries, option comparisons, or 2+ follow-up actions.
-- Pass only needed fields (`title`, `badge`, `metrics`, `kv`, `steps`, `callout`, `actions`, `footer`). Put clickable follow-up replies in `actions` (default sends immediately; set `mode: "queue"` to attach to the next message).
-- Keep surrounding prose to at most one concise summary sentence; never repeat card contents in text.
-- For blocking clarifications needed before continuing the current turn, still use `ask_question`.
+- Use `show_reply_card` (directly via `mcp_reply-card_card_show_reply_card` when eagerly loaded) whenever a reply contains any of: multi-step guides/checklists, structured key-value or metric summaries, option comparisons, or 2+ clickable follow-up actions/choices.
+- Keep brief 1–3 line Q&A, simple explanations, or single-line confirmations as plain text (zero tool overhead).
+- Fields (all optional): `title`, `subtitle`, `badge:{text,tone}`, `metrics:[{label,value,note,tone}]`, `kv:[{k,v,mono}]`, `steps:[{title,detail,done}]`, `callout:{title,text,tone}`, `actions:[{label,message,primary,mode,openFile,url}]`, `footer`.
+- Values: `tone` = `neutral|info|success|warning|danger`; `actions[].mode` = `send` (default, sends immediately) or `queue` (attaches to next message).
+- Keep surrounding prose to at most one concise summary sentence; never repeat card fields in prose.
+- For blocking clarifications before continuing the current turn, keep using `ask_question`.
